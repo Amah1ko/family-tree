@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project version="4">
+  <component name="com.obiscr.chatgpt.settings.EasyCodeState">
+    <option name="projectFiles" value="$PROJECT_DIR$/src/familytree/Adult.java;C:/family-tree-oop/src/familytree/BFSTraversal.java;C:/family-tree-oop/src/familytree/Cli.java;C:/family-tree-oop/src/familytree/DFSTraversal.java;C:/family-tree-oop/src/familytree/FamilyTree.java;C:/family-tree-oop/src/familytree/Gender.java;C:/family-tree-oop/src/familytree/IdGenerator.java;C:/family-tree-oop/src/familytree/IndentedTreeRenderer.java;C:/family-tree-oop/src/familytree/LineRenderer.java;C:/family-tree-oop/src/familytree/Minor.java;C:/family-tree-oop/src/familytree/Person.java;C:/family-tree-oop/src/familytree/PersonFactory.java;C:/family-tree-oop/src/familytree/Renderer.java;C:/family-tree-oop/src/familytree/SpouseRecord.java;C:/family-tree-oop/src/familytree/TraversalStrategy.java;C:/family-tree-oop/src/familytree/TreeNode.java;C:/family-tree-oop/README.md" />
+  </component>
+</project>

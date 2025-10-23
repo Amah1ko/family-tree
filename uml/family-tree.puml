@@ -1,0 +1,110 @@
+@startuml
+title Family Tree OOP — Class Diagram
+
+package familytree {
+  enum Gender { MALE; FEMALE; OTHER }
+
+  class IdGenerator <<Singleton>> {
+    - counter : int
+    + getInstance() : IdGenerator
+    + nextPersonId() : String
+  }
+
+  abstract class Person {
+    - id : String
+    - fullName : String
+    - gender : Gender
+    - birthYear : int
+    - deathYear : Integer
+    + getId() : String
+    + getFullName() : String
+    + getGender() : Gender
+    + getBirthYear() : int
+    + getDeathYear() : Integer
+    + setFullName(String)
+    + setDeathYear(Integer)
+    + isAlive() : boolean
+    + ageIn(int) : int
+    + roleLabel() : String
+  }
+
+  class Adult extends Person
+  class Minor extends Person
+
+  class PersonFactory <<Factory>> {
+    {static} CURRENT_YEAR : int
+    {static} + create(String, Gender, int, Integer) : Person
+  }
+
+  class SpouseRecord {
+    spouseId : String
+    marriageYear : int
+    divorceYear : Integer
+    + activeInYear(int) : boolean
+  }
+
+  interface TreeNode <<Composite.Component>> {
+    + getLabel() : String
+    + getChildren() : List<TreeNode>
+  }
+
+  class TreeNode.SimpleNode <<Composite.Composite/Leaf>> {
+    - label : String
+    - children : List<TreeNode>
+    + getLabel() : String
+    + getChildren() : List<TreeNode>
+  }
+
+  interface TraversalStrategy <<Strategy>> {
+    + <T> traverse(TreeNode, Function<TreeNode,T>) : List<T>
+  }
+  class DFSTraversal implements TraversalStrategy
+  class BFSTraversal implements TraversalStrategy
+
+  interface Renderer <<Strategy>> {
+    + render(TreeNode) : String
+  }
+  class IndentedTreeRenderer implements Renderer
+  class LineRenderer implements Renderer
+
+  class FamilyTree {
+    - people : Map<String,Person>
+    - parentsOf : Map<String,Set<String>>
+    - childrenOf : Map<String,Set<String>>
+    - spouseOf : Map<String,SpouseRecord>
+    + addPerson(String, Gender, int, Integer) : Person
+    + addParentChild(String, String) : void
+    + marry(String, String, int) : void
+    + spouseOf(String) : Optional<String>
+    + childrenOf(String) : List<String>
+    + parentsOf(String) : List<String>
+    + siblingsOf(String) : List<String>
+    + ancestorsOf(String, int) : List<String>
+    + descendantsOf(String, int) : List<String>
+    + buildAncestorTree(String, int) : TreeNode
+    + buildDescendantTree(String, int) : TreeNode
+    + showLine(String) : String
+  }
+
+  class Cli {
+    - tree : FamilyTree
+    - indented : Renderer
+    - line : Renderer
+    + main(String[]) : void
+  }
+
+  PersonFactory ..> IdGenerator : uses
+  FamilyTree "1" *-- "many" Person : registers >
+  FamilyTree o--> SpouseRecord : maintains >
+  FamilyTree ..> TreeNode : builds composite trees
+  Cli ..> FamilyTree
+  Cli ..> Renderer
+  DFSTraversal ..|> TraversalStrategy
+  BFSTraversal ..|> TraversalStrategy
+  IndentedTreeRenderer ..|> Renderer
+  LineRenderer ..|> Renderer
+  Adult --|> Person
+  Minor --|> Person
+  TreeNode.SimpleNode ..|> TreeNode
+}
+@enduml
